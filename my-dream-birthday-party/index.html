@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Plan your dream birthday party: pick a theme, cake, guests and extras, and get a personalised party plan." />
+  <title>My Dream Birthday Party</title>
+
+  <!-- Google Fonts: "Fredoka" for playful headings, "Nunito" for easy-to-read body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- "defer" runs the script after the HTML has loaded, so every element already exists -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Lets keyboard users jump straight to the form -->
+  <a href="#planner" class="skip-link">Skip to the party planner</a>
+
+  <!-- ===================== SECTION 1: WELCOME AREA ===================== -->
+  <header id="welcome" class="hero">
+    <!-- Decorative sparkles. aria-hidden="true" hides them from screen readers. -->
+    <div class="hero-sparkles" aria-hidden="true">
+      <span class="sparkle s1">✨</span>
+      <span class="sparkle s2">⭐</span>
+      <span class="sparkle s3">🎊</span>
+      <span class="sparkle s4">✨</span>
+      <span class="sparkle s5">⭐</span>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="hero-badge">🎉 Your party, your way</p>
+        <h1>Plan My Dream Birthday Party!</h1>
+        <p class="hero-subtitle">
+          Pick a theme, choose the cake, invite your favourite people and we'll turn
+          your ideas into a party plan worth celebrating.
+        </p>
+        <ul class="hero-highlights">
+          <li><span aria-hidden="true">🎨</span> Choose a theme</li>
+          <li><span aria-hidden="true">🎁</span> Pick the extras</li>
+          <li><span aria-hidden="true">📋</span> Get your plan</li>
+        </ul>
+        <button type="button" id="start-planning-btn" class="btn btn-primary btn-large">
+          Start Planning <span aria-hidden="true">🎂</span>
+        </button>
+      </div>
+
+      <div class="hero-illustration" aria-hidden="true">
+        <div class="cake-circle">🎂</div>
+        <span class="decor decor-1">🎈</span>
+        <span class="decor decor-2">🎁</span>
+        <span class="decor decor-3">🎈</span>
+        <span class="decor decor-4">🥳</span>
+        <span class="decor decor-5">🎉</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="planner" class="planner">
+    <!-- "novalidate" turns off the browser's built-in pop-ups so we can show our own friendly messages -->
+    <form id="party-form" class="party-form" novalidate>
+
+      <!-- ===================== SECTION 2: BIRTHDAY DETAILS ===================== -->
+      <section class="card" aria-labelledby="details-heading">
+        <div class="card-header">
+          <span class="step-number" aria-hidden="true">1</span>
+          <div>
+            <h2 id="details-heading">Birthday Details</h2>
+            <p>Tell us about the star of the show.</p>
+          </div>
+        </div>
+
+        <p class="required-note">Fields marked with <span class="required">*</span> are required.</p>
+
+        <div class="form-grid">
+          <!-- Name -->
+          <div class="form-field">
+            <label for="birthday-name">Birthday person's name <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="birthday-name" name="birthdayName" class="input"
+                   placeholder="e.g. Ananya" maxlength="50" autocomplete="off" required
+                   aria-describedby="birthday-name-error" />
+            <p id="birthday-name-error" class="error-message" aria-live="polite"></p>
+          </div>
+
+          <!-- Date (JavaScript sets the "min" attribute to today's date) -->
+          <div class="form-field">
+            <label for="birthday-date">Birthday date <span class="required" aria-hidden="true">*</span></label>
+            <input type="date" id="birthday-date" name="birthdayDate" class="input" required
+                   aria-describedby="birthday-date-hint birthday-date-error" />
+            <p id="birthday-date-hint" class="hint">Choose today or a future date.</p>
+            <p id="birthday-date-error" class="error-message" aria-live="polite"></p>
+          </div>
+
+          <!-- Theme -->
+          <div class="form-field">
+            <label for="party-theme">Preferred party theme <span class="required" aria-hidden="true">*</span></label>
+            <select id="party-theme" name="partyTheme" class="input" required aria-describedby="party-theme-error">
+              <option value="">-- Select a theme --</option>
+              <option value="Princess &amp; Fairytale">Princess &amp; Fairytale</option>
+              <option value="Superhero Adventure">Superhero Adventure</option>
+              <option value="Under the Sea">Under the Sea</option>
+              <option value="Space Explorer">Space Explorer</option>
+              <option value="Jungle Safari">Jungle Safari</option>
+              <option value="Tropical Luau">Tropical Luau</option>
+              <option value="Retro Disco">Retro Disco</option>
+              <option value="Hollywood Glam">Hollywood Glam</option>
+            </select>
+            <p id="party-theme-error" class="error-message" aria-live="polite"></p>
+          </div>
+
+          <!-- Guests -->
+          <div class="form-field">
+            <label for="guest-count">Number of guests <span class="required" aria-hidden="true">*</span></label>
+            <input type="number" id="guest-count" name="guestCount" class="input"
+                   placeholder="e.g. 25" min="1" max="500" step="1" inputmode="numeric" required
+                   aria-describedby="guest-count-hint guest-count-error" />
+            <p id="guest-count-hint" class="hint">Between 1 and 500 guests.</p>
+            <p id="guest-count-error" class="error-message" aria-live="polite"></p>
+          </div>
+
+          <!-- Budget -->
+          <div class="form-field">
+            <label for="budget">Available budget (AUD) <span class="required" aria-hidden="true">*</span></label>
+            <input type="number" id="budget" name="budget" class="input"
+                   placeholder="e.g. 1500" min="1" max="1000000" step="1" inputmode="decimal" required
+                   aria-describedby="budget-hint budget-error" />
+            <p id="budget-hint" class="hint">Minimum $1.</p>
+            <p id="budget-error" class="error-message" aria-live="polite"></p>
+          </div>
+
+          <!-- Cake flavour -->
+          <div class="form-field">
+            <label for="cake-flavour">Favourite cake flavour <span class="required" aria-hidden="true">*</span></label>
+            <select id="cake-flavour" name="cakeFlavour" class="input" required aria-describedby="cake-flavour-error">
+              <option value="">-- Select a flavour --</option>
+              <option value="Chocolate">Chocolate</option>
+              <option value="Vanilla">Vanilla</option>
+              <option value="Red Velvet">Red Velvet</option>
+              <option value="Strawberry">Strawberry</option>
+              <option value="Black Forest">Black Forest</option>
+              <option value="Butterscotch">Butterscotch</option>
+              <option value="Lemon">Lemon</option>
+              <option value="Funfetti">Funfetti</option>
+            </select>
+            <p id="cake-flavour-error" class="error-message" aria-live="polite"></p>
+          </div>
+
+          <!-- Location: radio buttons are grouped by a <fieldset> and described by a <legend> -->
+          <fieldset class="form-field full-width" aria-describedby="location-error">
+            <legend>Party location <span class="required" aria-hidden="true">*</span></legend>
+            <div class="choice-grid">
+              <label class="choice-card">
+                <input type="radio" name="location" value="Home" />
+                <span class="choice-icon" aria-hidden="true">🏠</span>
+                <span>Home</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="location" value="Restaurant" />
+                <span class="choice-icon" aria-hidden="true">🍽️</span>
+                <span>Restaurant</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="location" value="Outdoor" />
+                <span class="choice-icon" aria-hidden="true">🌳</span>
+                <span>Outdoor</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="location" value="Other" />
+                <span class="choice-icon" aria-hidden="true">✏️</span>
+                <span>Other</span>
+              </label>
+            </div>
+            <p id="location-error" class="error-message" aria-live="polite"></p>
+          </fieldset>
+
+          <!-- Only shown when "Other" location is selected -->
+          <div id="other-location-wrapper" class="form-field full-width" hidden>
+            <label for="other-location">Where will the party be? <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="other-location" name="otherLocation" class="input"
+                   placeholder="e.g. Grandma's garden" maxlength="60" autocomplete="off"
+                   aria-describedby="other-location-error" />
+            <p id="other-location-error" class="error-message" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SECTION 3: PARTY PREFERENCES ===================== -->
+      <section class="card" aria-labelledby="preferences-heading">
+        <div class="card-header">
+          <span class="step-number" aria-hidden="true">2</span>
+          <div>
+            <h2 id="preferences-heading">Party Preferences</h2>
+            <p>Choose everything you'd love at your party.</p>
+          </div>
+        </div>
+
+        <fieldset class="form-field" aria-describedby="preferences-error">
+          <legend>
+            What would you like at the party? <span class="required" aria-hidden="true">*</span>
+            <span class="legend-hint">(choose at least one)</span>
+          </legend>
+          <div class="choice-grid preferences-grid">
+            <label class="choice-card">
+              <input type="checkbox" name="preferences" value="Music and dancing" />
+              <span class="choice-icon" aria-hidden="true">🎵</span>
+              <span>Music and dancing</span>
+            </label>
+            <label class="choice-card">
+              <input type="checkbox" name="preferences" value="Birthday decorations" />
+              <span class="choice-icon" aria-hidden="true">🎈</span>
+              <span>Birthday decorations</span>
+            </label>
+            <label class="choice-card">
+              <input type="checkbox" name="preferences" value="Games and activities" />
+              <span class="choice-icon" aria-hidden="true">🎲</span>
+              <span>Games and activities</span>
+            </label>
+            <label class="choice-card">
+              <input type="checkbox" name="preferences" value="Special birthday cake" />
+              <span class="choice-icon" aria-hidden="true">🎂</span>
+              <span>Special birthday cake</span>
+            </label>
+            <label class="choice-card">
+              <input type="checkbox" name="preferences" value="Photography" />
+              <span class="choice-icon" aria-hidden="true">📸</span>
+              <span>Photography</span>
+            </label>
+            <label class="choice-card">
+              <input type="checkbox" name="preferences" value="Food and refreshments" />
+              <span class="choice-icon" aria-hidden="true">🍕</span>
+              <span>Food and refreshments</span>
+            </label>
+          </div>
+          <p id="preferences-error" class="error-message" aria-live="polite"></p>
+        </fieldset>
+      </section>
+
+      <!-- ===================== SECTION 4: GENERATE + SECTION 5: RESET ===================== -->
+      <section class="card actions-card" aria-labelledby="generate-heading">
+        <div class="card-header">
+          <span class="step-number" aria-hidden="true">3</span>
+          <div>
+            <h2 id="generate-heading">Make It Happen</h2>
+            <p>Happy with your choices? Let's create your party plan!</p>
+          </div>
+        </div>
+
+        <!-- Shown only when validation fails. role="alert" makes screen readers announce it. -->
+        <p id="form-error-summary" class="form-error-summary" role="alert" hidden></p>
+
+        <div class="form-actions">
+          <button type="submit" id="generate-btn" class="btn btn-primary btn-large">
+            Generate My Dream Party <span aria-hidden="true">🎉</span>
+          </button>
+          <button type="button" id="reset-btn" class="btn btn-secondary">
+            Reset Form <span aria-hidden="true">🔄</span>
+          </button>
+        </div>
+      </section>
+    </form>
+
+    <!-- ===================== RESULT: PARTY SUMMARY ===================== -->
+    <!-- Hidden until the form is valid. tabindex="-1" lets JavaScript move keyboard focus here. -->
+    <section id="party-summary" class="card summary" aria-labelledby="success-message" tabindex="-1" hidden>
+      <div class="summary-header">
+        <span class="summary-emoji" aria-hidden="true">🥳</span>
+        <h2 id="success-message">Hooray! Your dream party is ready!</h2>
+        <p id="summary-intro" class="summary-intro"></p>
+      </div>
+
+      <dl class="summary-details">
+        <div class="summary-item">
+          <dt><span aria-hidden="true">🌟</span> Birthday star</dt>
+          <dd id="summary-name"></dd>
+        </div>
+        <div class="summary-item">
+          <dt><span aria-hidden="true">📅</span> Party date</dt>
+          <dd id="summary-date"></dd>
+        </div>
+        <div class="summary-item">
+          <dt><span aria-hidden="true">⏳</span> Countdown</dt>
+          <dd id="summary-countdown"></dd>
+        </div>
+        <div class="summary-item">
+          <dt><span aria-hidden="true">🎨</span> Theme</dt>
+          <dd id="summary-theme"></dd>
+        </div>
+        <div class="summary-item">
+          <dt><span aria-hidden="true">👥</span> Guests</dt>
+          <dd id="summary-guests"></dd>
+        </div>
+        <div class="summary-item">
+          <dt><span aria-hidden="true">💰</span> Budget</dt>
+          <dd id="summary-budget"></dd>
+        </div>
+        <div class="summary-item">
+          <dt><span aria-hidden="true">🧮</span> Budget per guest</dt>
+          <dd id="summary-budget-per-guest"></dd>
+        </div>
+        <div class="summary-item">
+          <dt><span aria-hidden="true">📍</span> Location</dt>
+          <dd id="summary-location"></dd>
+        </div>
+        <div class="summary-item">
+          <dt><span aria-hidden="true">🍰</span> Cake flavour</dt>
+          <dd id="summary-cake"></dd>
+        </div>
+        <div class="summary-item full-width">
+          <dt><span aria-hidden="true">🎁</span> Party extras</dt>
+          <dd><ul id="summary-preferences" class="preference-tags"></ul></dd>
+        </div>
+      </dl>
+
+      <div class="form-actions">
+        <button type="button" id="plan-again-btn" class="btn btn-primary">
+          Plan Another Party <span aria-hidden="true">🔄</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with love <span aria-hidden="true">💖</span> as part of my AI Engineering learning journey.</p>
+  </footer>
+
+  <!-- JavaScript drops confetti pieces in here when a plan is generated -->
+  <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+</body>
+</html>
